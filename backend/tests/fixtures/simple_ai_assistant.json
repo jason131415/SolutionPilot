@@ -1,0 +1,26 @@
+{
+  "name": "simple_ai_assistant",
+  "description": "简单企业内部 AI 知识助手需求（基线用例）",
+  "inputs": [
+    {
+      "title": "客户会议纪要",
+      "content": "客户需要建立企业级 AI 知识助手，覆盖 5000 名员工。支持内部知识问答与文档检索。必须集成 SharePoint、Confluence、ERP、CRM 系统。需要权限控制，要求数据不出域，私有化部署优先，预算有限。",
+      "source": "meeting"
+    }
+  ],
+  "gold_requirements": [
+    "客户希望建立企业级 AI 知识助手，覆盖 5000 名员工",
+    "企业需要建设内部知识问答系统，覆盖 5000 名员工",
+    "连接 SharePoint、Confluence、ERP、CRM",
+    "支持内部知识问答",
+    "需要权限控制"
+  ],
+  "gold_clarifications": [
+    "目标用户规模与并发",
+    "部署环境与网络隔离要求"
+  ],
+  "gold_risks": [
+    "数据安全",
+    "预算有限"
+  ]
+}

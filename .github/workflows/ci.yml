@@ -1,0 +1,262 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: solutionpilot
+          POSTGRES_PASSWORD: solutionpilot
+          POSTGRES_DB: solutionpilot_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U solutionpilot -d solutionpilot_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+      - name: Install Chinese font for document export integration
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      # Sprint 31 (4a): runs before pytest so a lint failure is reported in
+      # seconds rather than after the full suite. Rule selection is pinned in
+      # backend/pyproject.toml, not inherited from ruff's version defaults.
+      - name: Lint (ruff)
+        run: python -m ruff check app tests
+      # Sprint 31 (4b): advisory, never blocks. Sprint 45: flipped to blocking —
+      # mypy is at 0 errors (149 → 90 → 48 → 22 → 10 → 5 → 0 over S37C–S43).
+      # New type issues now fail the pipeline; see [tool.mypy] in
+      # backend/pyproject.toml for the pinned config.
+      - name: Type check
+        run: python -m mypy app
+      - name: Run pytest
+        env:
+          SECRET_KEY: test-secret-key-for-pytest-sprint21-0123456789abcdef
+          INITIAL_ADMIN_EMAIL: ""
+          INITIAL_ADMIN_PASSWORD: ""
+          TEST_DATABASE_URL: postgresql+psycopg://solutionpilot:solutionpilot@localhost:5432/solutionpilot_test
+          DATABASE_URL: postgresql+psycopg://solutionpilot:solutionpilot@localhost:5432/solutionpilot_test
+        run: |
+          python -m pytest -q -p no:warnings --junitxml=junit_sprint27.xml
+      # Sprint 31 (4c): advisory, never blocks. Ignoring an audit because it is
+      # noisy is worse than reading one that is honest — so it reports and moves
+      # on. (The original finding — pypdf pinned <6, 41 advisories — was fixed in
+      # Sprint 32; the audit has been clean since, re-confirmed 2026-09-13.)
+      - name: Dependency audit (advisory)
+        continue-on-error: true
+        run: python -m pip_audit -r requirements.txt --progress-spinner off
+      - name: Upload junit
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-junit
+          path: backend/junit_sprint27.xml
+
+  frontend:
+    name: Frontend typecheck + lint + build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # Must match frontend/Dockerfile (node:22-alpine) — CI has to gate the
+          # runtime the artifact actually ships on. Local dev runs a newer node,
+          # which is why a mismatch here would only surface in production.
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript check
+        run: npx tsc --noEmit
+      - name: ESLint
+        run: npx eslint src --max-warnings 0
+      # RC2: Vitest is now a blocking gate. It used to run only in the local
+      # ci/run-ci.ps1; a regression caught by a unit test could merge. Failures
+      # here red the PR — no continue-on-error.
+      - name: Vitest unit tests
+        run: npm test
+      # Sprint 31 (4d): the build is the one frontend gate that blocks. Until
+      # now CI never ran it, so a broken production build — e.g. the Sprint 30
+      # rewrite/proxyTimeout change — could only be caught by hand. BACKEND_URL
+      # is baked at build time; the localhost default is fine for a build check.
+      - name: Production build
+        run: npm run build
+      # Sprint 31 (4c): advisory, never blocks — same reasoning as the backend
+      # audit step. Currently clean (0 vulnerabilities).
+      - name: Dependency audit (advisory)
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
+  # RC2: Golden Path E2E — the one user value chain the product cannot afford
+  # to break: Login → Create Project → Upload Input → Requirement Analysis →
+  # Solution Design → Document Generation. Blocking, deterministic, and
+  # network-free on the LLM side (LLM_PROVIDER=fake + APP_ENV=test; no real
+  # API key is ever configured, so a regression cannot cost money or depend on
+  # provider availability).
+  e2e:
+    name: Golden Path E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: solutionpilot
+          POSTGRES_PASSWORD: solutionpilot
+          POSTGRES_DB: solutionpilot_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U solutionpilot -d solutionpilot_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r ../backend/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Direct psql for fixture cleanup against the Actions postgres service.
+      - name: Install psql client and backend Chinese font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client fonts-noto-cjk
+
+      - name: Apply database migrations
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql+psycopg://solutionpilot:solutionpilot@localhost:5432/solutionpilot_test
+        run: python -m alembic upgrade head
+
+      # BACKEND_URL is baked at build time; the default (127.0.0.1:8000) is
+      # exactly where the backend below listens, so no extra config.
+      - name: Build frontend
+        run: npm run build
+
+      - name: Start backend (fake LLM, isolated test DB)
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql+psycopg://solutionpilot:solutionpilot@localhost:5432/solutionpilot_test
+          SECRET_KEY: rc2-e2e-secret-key-0123456789abcdef
+          APP_ENV: test
+          LLM_PROVIDER: fake
+          LLM_API_KEY: ""
+          INITIAL_ADMIN_EMAIL: ""
+          INITIAL_ADMIN_PASSWORD: ""
+        run: |
+          nohup python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > backend-e2e.log 2>&1 &
+          echo "backend pid: $!"
+
+      - name: Start frontend
+        run: |
+          nohup npm start > frontend-e2e.log 2>&1 &
+          echo "frontend pid: $!"
+
+      - name: Wait for backend health
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8000/api/v1/health > /dev/null 2>&1; then
+              echo "backend healthy after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "backend did not become healthy" >&2
+          cat ../backend/backend-e2e.log 2>/dev/null || true
+          exit 1
+
+      - name: Wait for frontend
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3000/ > /dev/null 2>&1; then
+              echo "frontend ready after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "frontend did not become ready" >&2
+          cat frontend-e2e.log 2>/dev/null || true
+          exit 1
+
+      - name: Run Golden Path E2E
+        env:
+          E2E_BASE_URL: http://localhost:3000
+          E2E_PSQL_MODE: direct
+          E2E_DB_HOST: localhost
+          E2E_DB_PORT: "5432"
+          E2E_DB_USER: solutionpilot
+          E2E_DB_PASSWORD: solutionpilot
+          E2E_DB_NAME: solutionpilot_test
+        run: npx playwright test --project=golden-path
+
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report/
+          if-no-files-found: ignore
+
+      - name: Upload Playwright test results (screenshots, traces)
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-test-results
+          path: frontend/test-results/
+          if-no-files-found: ignore
+
+      - name: Upload E2E stack logs
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-stack-logs
+          path: |
+            frontend/frontend-e2e.log
+            backend/backend-e2e.log
+          if-no-files-found: ignore

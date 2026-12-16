@@ -1,0 +1,183 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: solutionpilot-db
+    # RC1 P0-10: single-host beta reliability — crashed containers restart
+    # automatically (the DB recovers without human intervention).
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-solutionpilot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-solutionpilot}
+      POSTGRES_DB: ${POSTGRES_DB:-solutionpilot}
+    ports:
+      # Sprint 47 (P1-8): loopback only. Publishing 5432 on all interfaces with
+      # the default credentials made the DB reachable from any network the host
+      # sits on; nginx (:3101) is the only intended public entry point.
+      # RC1 P0-10: docker-compose.prod.yml removes this publish entirely.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-solutionpilot} -d ${POSTGRES_DB:-solutionpilot}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: solutionpilot-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-solutionpilot}:${POSTGRES_PASSWORD:-solutionpilot}@db:5432/${POSTGRES_DB:-solutionpilot}
+      LLM_API_BASE: ${LLM_API_BASE:-https://api.deepseek.com}
+      LLM_API_KEY: ${LLM_API_KEY:-${DEEPSEEK_API_KEY:-}}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-120}
+      # Sprint 34: prompt/call budgets and the (optional) price table. Must be
+      # listed here — compose substitutes .env values into this file, it does
+      # not inject them into containers.
+      # RC1 P0-01: fallback raised 24000 -> 40000 to match core/config.py and
+      # .env.example (Sprint 61). 24000 silently truncated the tail of a large
+      # project's document context, so the production default must never drift
+      # back down.
+      LLM_MAX_PROMPT_TOKENS: ${LLM_MAX_PROMPT_TOKENS:-64000}
+      LLM_MAX_CALLS_PER_OPERATION: ${LLM_MAX_CALLS_PER_OPERATION:-3}
+      # Empty/0 => cost is reported as unavailable rather than as zero.
+      LLM_PRICE_INPUT_PER_MTOK: ${LLM_PRICE_INPUT_PER_MTOK:-0}
+      LLM_PRICE_OUTPUT_PER_MTOK: ${LLM_PRICE_OUTPUT_PER_MTOK:-0}
+      LLM_PRICE_CURRENCY: ${LLM_PRICE_CURRENCY:-CNY}
+      # User system (Sprint 21)
+      SECRET_KEY: ${SECRET_KEY:-}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-14}
+      BCRYPT_ROUNDS: ${BCRYPT_ROUNDS:-12}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:-}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:-}
+      # IM notifications (Sprint 27 D1)
+      FEISHU_WEBHOOK_URL: ${FEISHU_WEBHOOK_URL:-}
+      GATE_NOTIFY_ENABLED: ${GATE_NOTIFY_ENABLED:-true}
+      # Observability (RC3-02/04). LOG_JSON=true emits JSON log lines;
+      # SENTRY_DSN empty => Sentry disabled (no network traffic).
+      LOG_JSON: ${LOG_JSON:-false}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-}
+      SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-0}
+      # Password-reset delivery (Sprint 32). compose only *substitutes* .env
+      # values into this file — it does not inject them into containers — so
+      # every variable has to be listed explicitly or setting it in .env has no
+      # effect. Empty SMTP_HOST => the file sink is used instead. RC1 P0-06:
+      # when APP_ENV=production the file sink is disabled and missing SMTP_HOST
+      # is surfaced at startup (compose.prod also fails fast on it).
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      RESET_TOKEN_SINK_PATH: ${RESET_TOKEN_SINK_PATH:-.tmp/password_reset_tokens.log}
+      # Database pool (Sprint 33). Defaults are sized for one uvicorn worker;
+      # scale workers × (pool + overflow) below PostgreSQL's max_connections.
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+      DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-30}
+      # Runtime environment (RC1 P0-04). Defaults to development; the production
+      # overlay (docker-compose.prod.yml) sets APP_ENV=production to enable
+      # startup validation (fail fast on missing SECRET_KEY / LLM_API_KEY) and
+      # production password-reset behavior.
+      APP_ENV: ${APP_ENV:-development}
+      # RC1 P0-02: outbound proxy for the backend container (LLM / outbound
+      # HTTPS) is now OPTIONAL. Namespaced SOLUTIONPILOT_HTTP_PROXY /
+      # SOLUTIONPILOT_HTTPS_PROXY / SOLUTIONPILOT_NO_PROXY are used instead of
+      # the generic HTTP_PROXY names because Docker Compose gives shell
+      # environment variables precedence over .env — a host with a global proxy
+      # (e.g. HTTP_PROXY=http://127.0.0.1:7897) would otherwise leak that value
+      # into the container, where 127.0.0.1 is the container itself and every
+      # outbound HTTPS call breaks. On a Linux server leave them unset (empty =>
+      # no proxy). Windows Docker Desktop users opt in from .env, e.g.:
+      #   SOLUTIONPILOT_HTTP_PROXY=http://host.docker.internal:7897
+      #   SOLUTIONPILOT_HTTPS_PROXY=http://host.docker.internal:7897
+      # NO_PROXY must cover the compose-internal services so container-to-
+      # container traffic never goes through a proxy.
+      HTTP_PROXY: ${SOLUTIONPILOT_HTTP_PROXY:-}
+      HTTPS_PROXY: ${SOLUTIONPILOT_HTTPS_PROXY:-}
+      NO_PROXY: ${SOLUTIONPILOT_NO_PROXY:-localhost,127.0.0.1,db,backend,frontend,nginx}
+    # Sprint 32: NOT published to the host. The browser reaches the API only
+    # through the Next.js /api/* rewrite, so a host-published port was a second,
+    # uncontrolled way in — one that skips the proxy entirely and would let a
+    # client forge forwarding headers. `expose` documents the intent; the
+    # frontend still reaches it as http://backend:8000 on the compose network.
+    # Consequence: `curl localhost:8000` no longer works — use :3101 (see
+    # CLAUDE.md §4), or `docker compose exec backend ...` for a direct poke.
+    expose:
+      - "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    # RC1 P0-10 / RC3-03: liveness probe. /api/v1/health/live never touches the
+    # database, so a transient DB failure cannot restart the backend
+    # down (degraded), so this reports process liveness, not DB state.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/live', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  frontend:
+    build: ./frontend
+    container_name: solutionpilot-frontend
+    restart: unless-stopped
+    # Sprint 46: no longer published to the host — the browser reaches the app
+    # through nginx only. Same reasoning as backend: one controlled way in.
+    expose:
+      - "3000"
+    depends_on:
+      - backend
+    # RC1 P0-10: liveness probe for the Next.js standalone server (node 22 has
+    # a global fetch).
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  # Sprint 46: single host entry point. Overwrites X-Forwarded-For with the
+  # real client address, proxies /api/* straight to the backend (so the
+  # backend's TCP peer is nginx and uvicorn trusts its header), and serves the
+  # frontend. Port stays the same as the old FRONTEND_PORT for zero user impact.
+  nginx:
+    build: ./deploy/nginx
+    container_name: solutionpilot-nginx
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3101}:80"
+    depends_on:
+      - frontend
+      - backend
+    # Sprint 50 (P1-15): pin nginx's IP. The backend resolves the nginx IP
+    # once at startup for `--forwarded-allow-ips`; if nginx were recreated with
+    # a new IP, uvicorn would stop trusting the header and per-IP rate limiting
+    # would silently degrade. A static address makes the startup resolution
+    # permanently correct. Network must declare a subnet for ipv4_address.
+    networks:
+      default:
+        ipv4_address: 172.28.0.99
+    # RC1 P0-10: reach the frontend through nginx itself; busybox wget ships in
+    # the nginx:alpine image.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  pgdata:

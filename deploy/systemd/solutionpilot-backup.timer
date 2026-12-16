@@ -1,0 +1,21 @@
+# ============================================================
+# SolutionPilot — daily backup timer (RC3-06)
+#
+# Runs solutionpilot-backup.service once per day. The exact time is a
+# placeholder — pick a quiet window for YOUR server (e.g. 03:17) and adjust
+# OnCalendar. Persistent=true catches up after downtime/reboot.
+#
+#   sudo systemctl enable --now solutionpilot-backup.timer
+#   systemctl list-timers solutionpilot-backup.timer
+# ============================================================
+[Unit]
+Description=Daily SolutionPilot PostgreSQL backup
+Requires=solutionpilot-backup.service
+
+[Timer]
+OnCalendar=*-*-* 03:17:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

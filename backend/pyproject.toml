@@ -1,0 +1,52 @@
+# Sprint 31 (4a) — lint configuration.
+#
+# Deliberately minimal: this file exists so the CI lint gate is defined by this
+# repository rather than by whatever rule set the installed ruff version happens
+# to default to (ruff 0.16's default is far broader than the historical
+# E4/E7/E9/F — it reported 357 findings here, 261 of them B008 on correct
+# FastAPI `Depends(...)` defaults). Pin the selection explicitly and grow it on
+# purpose.
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# Keep the cache out of the repo root; .ruff_cache/ is already gitignored.
+cache-dir = ".ruff_cache"
+
+[tool.ruff.lint]
+# pycodestyle *errors* (E4/E7/E9) + pyflakes (F) + print (T20, see §5.4).
+# Notably NOT selected, and why:
+#   E5xx          line length / whitespace — pure formatting, drowns the signal.
+#   B008          function-call-in-default-argument — fires on every FastAPI
+#                 `Depends(...)` default, i.e. on correct code.
+#   I001          import sorting — churn across 60+ files, no correctness gain.
+#   RUF/S/DTZ/UP  worth adopting later, one family at a time.
+select = ["E4", "E7", "E9", "F", "T20"]
+
+[tool.ruff.lint.per-file-ignores]
+# `app/main.py` configures logging *before* importing the app modules so that
+# every app-level logger is visible in container logs from the first line
+# (Sprint 27 workbuddy P3-5). That ordering is the point — these E402s are the
+# cost of it, not an accident.
+"app/main.py" = ["E402"]
+
+# ---------------------------------------------------------------------------
+# Sprint 31 (4b) — type checking. ADVISORY: the CI step is continue-on-error and
+# the local pipeline never fails on it. Baseline measured 2026-09-11:
+#   149 errors in 29 of 119 files under app/
+#   by code: return-value 60, arg-type 42, index 11, union-attr 10, ...
+#   by file: services/documents.py 50 (the §9 god module), agents/* 26, ...
+# The dominant pattern is a route annotated `-> SomeRead` returning the ORM
+# object — FastAPI's response_model coerces it at runtime, so nothing is broken
+# today, but the annotation does not describe what the function returns.
+# Tighten to a blocking gate once the count is near zero, module by module.
+[tool.mypy]
+python_version = "3.12"
+# `backend/app/` has no __init__.py files — it runs as an implicit namespace
+# package (pytest.ini sets `pythonpath = .`). Without these two flags mypy finds
+# every module twice under two names and aborts before checking anything.
+explicit_package_bases = true
+namespace_packages = true
+# Third-party stubs for httpx/python-docx/pypdf are not a goal here.
+ignore_missing_imports = true
+# Keep the cache inside backend/ (gitignored via .mypy_cache/).
+cache_dir = ".mypy_cache"

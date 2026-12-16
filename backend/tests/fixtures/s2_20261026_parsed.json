@@ -1,0 +1,862 @@
+{
+  "representation": "Parsed AgentRun.output before server audit append; Provider raw response unavailable",
+  "source_snapshot_sha256": "757ccade4ba9dd5e476af87201590fddd4dfdb23f5f4251089f8a33326fedfe8",
+  "requirements": [
+    {
+      "id": "0b88e2f4-9856-4367-9173-248ae22869fd",
+      "project_id": "f3bdd19f-4a7b-4e2a-b702-1e0d234bd7b0",
+      "code": "RQ-001",
+      "category": "functional",
+      "title": "项目团队总人数不得少于 17 人，含项目经理、技术经理、系统架构师、需求分析师、开发工程师、测试工程师、数据治理工程师、实施运维工程师、信息安全工程师等岗位，驻场实施人员不少于 6 人。",
+      "description": null,
+      "priority": "P1",
+      "source_type": "manual",
+      "source_id": null,
+      "source_quote": null,
+      "confidence": 1.0,
+      "status": "proposed",
+      "assumption": null,
+      "created_at": "2026-10-26 06:52:04.456650+00:00",
+      "updated_at": "2026-10-26 06:52:04.456650+00:00",
+      "freshness_epoch": 1
+    },
+    {
+      "id": "5784c653-2a3c-4fc0-9523-b159d418bfc4",
+      "project_id": "f3bdd19f-4a7b-4e2a-b702-1e0d234bd7b0",
+      "code": "RQ-002",
+      "category": "functional",
+      "title": "项目经理须持有 PMP 认证或信息系统项目管理师（高级）证书，且近五年内作为项目经理完成过不少于 2 个同类项目；项目经理一经确定，未经采购人书面同意不得更换。",
+      "description": null,
+      "priority": "P1",
+      "source_type": "manual",
+      "source_id": null,
+      "source_quote": null,
+      "confidence": 1.0,
+      "status": "proposed",
+      "assumption": null,
+      "created_at": "2026-10-26 06:52:04.472910+00:00",
+      "updated_at": "2026-10-26 06:52:04.472910+00:00",
+      "freshness_epoch": 2
+    },
+    {
+      "id": "d02a7717-8515-4e44-bc87-26d3d7499165",
+      "project_id": "f3bdd19f-4a7b-4e2a-b702-1e0d234bd7b0",
+      "code": "RQ-003",
+      "category": "functional",
+      "title": "服务期实行三级 SLA：一级故障 15 分钟内响应、2 小时内到达现场、4 小时内恢复业务；二级故障 30 分钟内响应、4 小时内到达现场、8 小时内恢复；三级故障 2 小时内响应、8 小时内到达现场、24 小时内解决或给出明确处理方案。",
+      "description": null,
+      "priority": "P1",
+      "source_type": "manual",
+      "source_id": null,
+      "source_quote": null,
+      "confidence": 1.0,
+      "status": "proposed",
+      "assumption": null,
+      "created_at": "2026-10-26 06:52:04.484491+00:00",
+      "updated_at": "2026-10-26 06:52:04.484491+00:00",
+      "freshness_epoch": 3
+    },
+    {
+      "id": "506f503f-c02e-467e-aa7c-898193ddf4d1",
+      "project_id": "f3bdd19f-4a7b-4e2a-b702-1e0d234bd7b0",
+      "code": "RQ-004",
+      "category": "functional",
+      "title": "平台须按照网络安全等级保护三级要求进行设计、建设与测评；审计日志保存不少于 180 天且不可篡改。",
+      "description": null,
+      "priority": "P1",
+      "source_type": "manual",
+      "source_id": null,
+      "source_quote": null,
+      "confidence": 1.0,
+      "status": "proposed",
+      "assumption": null,
+      "created_at": "2026-10-26 06:52:04.492586+00:00",
+      "updated_at": "2026-10-26 06:52:04.492586+00:00",
+      "freshness_epoch": 4
+    },
+    {
+      "id": "f4e4df2a-bc6c-45fb-8e3b-6236d5540c2e",
+      "project_id": "f3bdd19f-4a7b-4e2a-b702-1e0d234bd7b0",
+      "code": "RQ-005",
+      "category": "functional",
+      "title": "平台核心软硬件须满足信创要求：兼容国产操作系统、国产数据库与国产中间件，并提供在国产化环境下的部署运行证明。",
+      "description": null,
+      "priority": "P1",
+      "source_type": "manual",
+      "source_id": null,
+      "source_quote": null,
+      "confidence": 1.0,
+      "status": "proposed",
+      "assumption": null,
+      "created_at": "2026-10-26 06:52:04.501768+00:00",
+      "updated_at": "2026-10-26 06:52:04.501768+00:00",
+      "freshness_epoch": 5
+    },
+    {
+      "id": "08048c3c-decb-4b0c-b45a-48c41ef6e014",
+      "project_id": "f3bdd19f-4a7b-4e2a-b702-1e0d234bd7b0",
+      "code": "RQ-006",
+      "category": "functional",
+      "title": "本期集成范围：与集团既有统一身份认证平台对接（SSO）、与集团既有数据交换平台对接；与'城市大脑'等市级平台的整体集成不在本期范围，仅预留标准接口。",
+      "description": null,
+      "priority": "P1",
+      "source_type": "manual",
+      "source_id": null,
+      "source_quote": null,
+      "confidence": 1.0,
+      "status": "proposed",
+      "assumption": null,
+      "created_at": "2026-10-26 06:52:04.509704+00:00",
+      "updated_at": "2026-10-26 06:52:04.509704+00:00",
+      "freshness_epoch": 6
+    },
+    {
+      "id": "880bafb6-9784-46f6-8603-ff7200f4ff5f",
+      "project_id": "f3bdd19f-4a7b-4e2a-b702-1e0d234bd7b0",
+      "code": "RQ-007",
+      "category": "functional",
+      "title": "投标人具备 ISO 9001 质量管理体系认证为商务评分加分项（2 分），非资格门槛；CMMI 三级及以上认证为资格性要求，不满足即废标。",
+      "description": null,
+      "priority": "P1",
+      "source_type": "manual",
+      "source_id": null,
+      "source_quote": null,
+      "confidence": 1.0,
+      "status": "proposed",
+      "assumption": null,
+      "created_at": "2026-10-26 06:52:04.522854+00:00",
+      "updated_at": "2026-10-26 06:52:04.522854+00:00",
+      "freshness_epoch": 7
+    },
+    {
+      "id": "e603f7bf-b662-46b1-a846-df2c623285f4",
+      "project_id": "f3bdd19f-4a7b-4e2a-b702-1e0d234bd7b0",
+      "code": "RQ-008",
+      "category": "functional",
+      "title": "平台部署形态（自有机房/政务云、物理机/虚拟机/容器云）与资源规格以采购人最终确认为准；报价暂按不新增机房建设、不新增外购硬件考虑；历史数据（约 2 亿条）迁移窗口与停机安排须与采购人协商确认。",
+      "description": null,
+      "priority": "P1",
+      "source_type": "manual",
+      "source_id": null,
+      "source_quote": null,
+      "confidence": 1.0,
+      "status": "proposed",
+      "assumption": null,
+      "created_at": "2026-10-26 06:52:04.532772+00:00",
+      "updated_at": "2026-10-26 06:52:04.532772+00:00",
+      "freshness_epoch": 8
+    }
+  ],
+  "customer_inputs": [
+    {
+      "id": "c9ed2d73-36c0-4951-b3f9-899a50ba3eb5",
+      "project_id": "f3bdd19f-4a7b-4e2a-b702-1e0d234bd7b0",
+      "type": "text",
+      "title": "客户材料（脱敏）",
+      "content": "云岭数据集团数据资源管理与智能分析平台建设项目 关键要求摘录（脱敏·原始表述）\n\n1. 团队规模：投标人为本项目配置的专职项目团队总人数不得少于 17 人，含项目经理、技术经理、系统架构师、需求分析师、开发工程师、测试工程师、数据治理工程师、实施运维工程师、信息安全工程师等岗位。\n2. 项目经理资质：项目经理须持有 PMP 认证或信息系统项目管理师（高级）证书，且近五年内作为项目经理完成过不少于 2 个同类项目；项目经理一经确定，未经采购人书面同意不得更换。\n3. 三层级 SLA：\n   一级故障（系统完全不可用、核心业务中断、数据丢失或严重安全事件）：15 分钟内响应，2 小时内到达现场，4 小时内恢复业务；\n   二级故障（重要功能不可用、性能明显下降）：30 分钟内响应，4 小时内到达现场，8 小时内恢复；\n   三级故障（一般性缺陷、咨询）：2 小时内响应，8 小时内到达现场，24 小时内解决或给出明确处理方案。\n4. 安全合规：平台须按照网络安全等级保护三级要求设计、建设与测评；审计日志保存不少于 180 天且不可篡改。\n5. 信创：核心软硬件须满足信创要求，兼容国产操作系统、国产数据库、国产中间件，并提供国产化环境部署运行证明。\n6. 集成范围：本期与集团既有统一身份认证平台（SSO）、既有数据交换平台对接；与'城市大脑'等市级平台的整体集成不在本期范围，仅预留标准接口。\n7. 评分偏好与强制要求区分：具备 ISO 9001 认证为商务评分加分项（2 分），非资格门槛；CMMI 三级及以上认证为资格性要求，不满足即废标；交付工期 90 个日历日为实质性要求。\n8. 未确认事项：平台部署形态（自有机房/政务云、物理机/虚拟机/容器云）与资源规格以采购人最终确认为准；历史数据（约 2 亿条）迁移窗口与停机安排须与采购人协商确认。\n",
+      "file_name": null,
+      "source": "customer",
+      "created_at": "2026-10-26 06:52:04.544177+00:00",
+      "updated_at": "2026-10-26 06:52:04.544177+00:00"
+    }
+  ],
+  "runs": [
+    {
+      "id": "8749408d-6e54-42c0-82b1-41d76130597f",
+      "task": "solution-batch:b-security-0",
+      "plan": {
+        "business_goal": "本批次承接项目组织交付与安全合规两条关键要求：以不少于 17 人的专职团队（含 6 人以上驻场）与合规的项目经理资质保障 90 个日历日交付，并以等保三级设计、建设、测评及 180 天不可篡改审计日志满足安全合规底线。",
+        "design_principles": [
+          "组织交付承诺可核验：岗位、人数、驻场人数与资质证书均以可提交证明材料的方式落地",
+          "安全合规内建：等保三级要求在设计阶段即纳入，而非事后整改",
+          "审计日志独立留存、防篡改，与业务数据分离管理"
+        ],
+        "solution_overview": "本批次新增两类承接：一是组织交付组件，明确 17 人以上专职团队岗位构成、6 人以上驻场安排与项目经理 PMP/信息系统项目管理师（高级）资质及不可随意更换的约束；二是安全合规组件，按等保三级完成设计、建设与测评配合，并提供不少于 180 天、不可篡改的审计日志能力。",
+        "key_integrations": [],
+        "security_approach": "按网络安全等级保护三级要求开展安全设计、建设与测评配合；审计日志集中采集、独立存储、保存不少于 180 天并采用防篡改机制（如只追加写入与完整性校验），覆盖关键操作与安全事件。",
+        "deployment_approach": "本批次不新增部署结论；信创环境与国产化部署运行证明要求沿用全局约束，最终部署拓扑与资源物理位置仍待客户确认。",
+        "ai_approach": "不适用（N/A）：未识别到 AI 能力需求，本方案不包含 LLM / RAG / Agent 等项目级 AI 能力设计。",
+        "key_assumptions": [
+          "客户接受以岗位清单、人员简历与资质证书作为团队规模与项目经理资质的证明材料",
+          "等保三级测评由具备资质的测评机构实施，采购人配合提供必要环境与资料"
+        ],
+        "open_decisions": [
+          "驻场 6 人以上的具体岗位构成、驻场地点与驻场周期需与采购人确认",
+          "等保三级测评的时间窗口、测评机构选择及整改责任边界需确认",
+          "审计日志的存储介质、留存介质容量与防篡改技术手段需结合最终部署拓扑确定"
+        ],
+        "components": [
+          {
+            "name": "项目组织与交付保障团队",
+            "type": "org_delivery",
+            "description": "承载项目团队规模、岗位构成、驻场安排与项目经理资质等组织交付承诺",
+            "responsibility": "配置不少于 17 人的专职项目团队，覆盖项目经理、技术经理、系统架构师、需求分析师、开发工程师、测试工程师、数据治理工程师、实施运维工程师、信息安全工程师等岗位；安排不少于 6 人驻场实施；项目经理持有 PMP 或信息系统项目管理师（高级）证书且近五年完成不少于 2 个同类项目，未经采购人书面同意不得更换",
+            "technology": "项目管理与交付管理机制（人员台账、资质证明材料、驻场排班）",
+            "capabilities": [
+              "团队规模与岗位配置保障",
+              "驻场实施安排",
+              "项目经理资质与稳定性管理",
+              "交付进度与质量管理"
+            ],
+            "purpose": "以可核验的组织与人员承诺保障 90 个日历日交付工期与实施质量",
+            "related_requirement_ids": [
+              "RQ-001"
+            ]
+          },
+          {
+            "name": "等级保护三级安全合规组件",
+            "type": "security",
+            "description": "按等保三级要求完成平台安全设计、建设与测评配合，并提供防篡改审计日志能力",
+            "responsibility": "将等保三级控制要求纳入系统设计与建设；配合等级测评并落实整改；集中采集关键操作与安全事件审计日志，独立存储、保存不少于 180 天并保证不可篡改",
+            "technology": "等保三级安全控制措施 + 审计日志集中采集与防篡改存储（只追加写入、完整性校验）",
+            "capabilities": [
+              "等保三级设计与测评配合",
+              "审计日志集中采集",
+              "日志防篡改与完整性校验",
+              "日志留存不少于 180 天"
+            ],
+            "purpose": "满足客户安全合规强制要求，保障平台通过等保三级测评",
+            "related_requirement_ids": [
+              "RQ-004"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "67c50a45-9cd4-40b1-bf3c-da185babce01",
+      "task": "solution-batch:b-sla_ops-0",
+      "plan": {
+        "business_goal": "本批次聚焦服务期运维保障能力落地：建立可度量、可追溯的三级故障响应与恢复机制，确保一级/二级/三级故障在客户规定的响应、到场、恢复时限内闭环，并以运维组织与流程承诺支撑 90 个日历日交付后的持续服务。",
+        "design_principles": [
+          "SLA 分级驱动：按故障等级定义响应、到场、恢复三段时限，逐级可度量",
+          "流程与工具双落地：既建运维组织与值班机制，也建工单与计时系统",
+          "时限可审计：所有故障时间戳留痕，支撑 SLA 达成率考核",
+          "与等保三级审计要求一致：日志留存不少于 180 天且不可篡改"
+        ],
+        "solution_overview": "本批次新增运维保障体系：以运维服务组织（值班与分级响应）承载人员与到场承诺，以运维工单与 SLA 计时组件承载故障受理、分级、计时、升级与恢复确认，以监控告警组件实现故障发现前移，并与等保三级审计日志能力衔接形成可追溯证据链。",
+        "key_integrations": [],
+        "security_approach": "本批次新增：SLA 工单与故障处理记录纳入审计范围，操作与状态变更留痕，审计日志保存不少于 180 天且不可篡改，满足等保三级审计要求。",
+        "deployment_approach": "本批次新增：运维监控与工单组件随平台一同部署于最终确认的国产化环境（部署拓扑待确认），不单独引入新的部署形态承诺。",
+        "ai_approach": "不适用（N/A）：未识别到 AI 能力需求，本方案不包含 LLM / RAG / Agent 等项目级 AI 能力设计。",
+        "key_assumptions": [
+          "客户侧提供故障报修入口与联系人机制，用于触发分级响应",
+          "现场到场时限以客户所在城市具备可达的驻场/本地服务能力为前提"
+        ],
+        "open_decisions": [
+          "三级 SLA 的故障定级判定权与争议裁决流程需与采购人确认",
+          "到场地点与驻场/本地服务点位置需结合最终部署拓扑确认",
+          "SLA 未达成的考核与赔付条款未在材料中明确"
+        ],
+        "components": [
+          {
+            "name": "运维服务组织与值班响应机制",
+            "type": "org_delivery",
+            "description": "承载服务期三级 SLA 的人员、值班、到场与升级承诺",
+            "responsibility": "配置实施运维工程师等岗位并建立 7×24 值班与分级响应机制；一级故障 15 分钟响应、2 小时到场、4 小时恢复；二级 30 分钟响应、4 小时到场、8 小时恢复；三级 2 小时响应、8 小时到场、24 小时解决或给出处理方案；建立故障升级与专家支援通道",
+            "technology": "运维组织流程 + 值班排班 + 升级机制",
+            "capabilities": [
+              "三级故障分级响应",
+              "现场到场保障",
+              "故障升级与专家支援",
+              "SLA 达成率统计与报告"
+            ],
+            "purpose": "以组织与流程承诺确保三级 SLA 可执行、可考核",
+            "related_requirement_ids": [
+              "RQ-003"
+            ]
+          },
+          {
+            "name": "运维工单与 SLA 计时管理",
+            "type": "backend",
+            "description": "故障受理、定级、计时、升级与恢复确认的工单系统",
+            "responsibility": "提供故障报修受理与工单登记；按等级自动启动响应/到场/恢复三段计时与超时预警；记录处理过程与恢复确认；输出 SLA 达成率报表；处理记录纳入审计留痕",
+            "technology": "工单与流程引擎，兼容国产数据库与国产中间件",
+            "capabilities": [
+              "工单受理与分级",
+              "SLA 三段计时与超时告警",
+              "升级流转",
+              "SLA 报表与审计留痕"
+            ],
+            "purpose": "使三级 SLA 时限可度量、可追溯、可考核",
+            "related_requirement_ids": [
+              "RQ-003"
+            ]
+          },
+          {
+            "name": "平台监控与告警",
+            "type": "infrastructure",
+            "description": "对平台可用性、性能与安全事件进行监控告警，支撑故障早发现",
+            "responsibility": "采集平台运行指标与日志，配置可用性与性能阈值告警，将告警推送至工单系统触发分级响应流程",
+            "technology": "监控采集与告警组件，适配国产操作系统与国产数据库",
+            "capabilities": [
+              "可用性监控",
+              "性能阈值告警",
+              "告警联动工单"
+            ],
+            "purpose": "缩短故障发现时间，保障 SLA 响应时限达成",
+            "related_requirement_ids": [
+              "RQ-003"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0d406d37-8ae8-4bee-8c7b-3843a70106ac",
+      "task": "solution-batch:b-org_delivery-0",
+      "plan": {
+        "business_goal": "本批次聚焦项目组织与交付保障承诺的承接：以不少于 17 人的专职团队、合规的项目经理资质与不可随意更换的项目经理机制，保障 90 个日历日交付工期与三层级 SLA 的落地。",
+        "design_principles": [
+          "组织交付承诺与技术要求同等对待，作为可考核的交付要素纳入方案",
+          "关键岗位资质与稳定性前置锁定，避免实施期人员变更风险",
+          "团队岗位配置与三层级 SLA、信创部署、数据迁移等任务一一对应"
+        ],
+        "solution_overview": "本批次新增组织交付类承接：设立专职项目团队（不少于 17 人），覆盖项目经理、技术经理、系统架构师、需求分析师、开发工程师、测试工程师、数据治理工程师、实施运维工程师、信息安全工程师等岗位；项目经理须持 PMP 或信息系统项目管理师（高级）证书，且近五年作为项目经理完成不少于 2 个同类项目，一经确定未经采购人书面同意不得更换。团队按 90 个日历日工期与三层级 SLA 编排值守与响应机制。",
+        "key_integrations": [],
+        "security_approach": "本批次新增：设置专职信息安全工程师岗位，纳入项目团队编制，支撑等保三级设计与测评配合工作。",
+        "deployment_approach": "本批次新增：配置实施运维工程师岗位，承接信创环境部署与国产化环境部署运行证明的现场实施工作；具体部署拓扑仍待采购人确认。",
+        "ai_approach": "不适用（N/A）：本批次未识别到 AI 能力需求。",
+        "key_assumptions": [
+          "投标人可提供满足 PMP 或信息系统项目管理师（高级）资质且具备近五年 2 个以上同类项目经验的项目经理人选",
+          "17 人专职团队可按 90 个日历日工期投入并支撑三层级 SLA 现场响应要求"
+        ],
+        "open_decisions": [
+          "项目经理具体人选及资质证明材料待投标人确认后提交",
+          "团队各岗位具体人员名单与驻场安排待确认",
+          "项目经理更换的书面申请与审批流程细节待与采购人确认"
+        ],
+        "components": [
+          {
+            "name": "项目组织与交付保障团队",
+            "type": "org_delivery",
+            "description": "承担本项目专职团队组建、关键岗位资质合规与人员稳定性保障",
+            "responsibility": "配置不少于 17 人的专职项目团队，覆盖项目经理、技术经理、系统架构师、需求分析师、开发工程师、测试工程师、数据治理工程师、实施运维工程师、信息安全工程师等岗位；确保项目经理持有 PMP 或信息系统项目管理师（高级）证书且近五年作为项目经理完成不少于 2 个同类项目；建立项目经理变更须经采购人书面同意的管理机制；按 90 个日历日工期与三层级 SLA 编排团队值守与响应",
+            "technology": "项目管理体系（PMP / 信息系统项目管理师高级）与岗位责任制",
+            "capabilities": [
+              "专职团队组建与岗位配置",
+              "项目经理资质与同类项目业绩合规",
+              "项目经理变更管控",
+              "三层级 SLA 响应值守编排"
+            ],
+            "purpose": "以合规且稳定的组织交付能力保障 90 个日历日工期与三层级 SLA 承诺兑现",
+            "related_requirement_ids": [
+              "RQ-002"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "4d8a67fb-ef98-4b20-b3f1-633ec78b05ec",
+      "task": "solution-batch:b-integration-0",
+      "plan": {
+        "business_goal": "本批次聚焦集成边界落地：完成与集团既有统一身份认证平台（SSO）和既有数据交换平台的对接，并对市级平台仅预留标准接口，确保集成范围与客户界定一致。",
+        "design_principles": [
+          "集成范围严格按客户界定，不越界实施市级平台整体集成",
+          "优先复用集团既有身份与数据交换能力，不重复建设",
+          "对外接口标准化、可扩展，为后续市级平台对接预留能力"
+        ],
+        "solution_overview": "本批次新增两个集成组件：统一身份认证对接组件负责与集团既有 SSO 平台完成认证对接，实现单点登录与账号权限同步；数据交换对接组件负责与集团既有数据交换平台完成数据交换对接。同时提供标准接口预留能力，供'城市大脑'等市级平台后续对接，本期不实施整体集成。",
+        "key_integrations": [
+          {
+            "name": "集团既有统一身份认证平台（SSO）",
+            "purpose": "实现平台用户单点登录与身份/权限信息对接",
+            "scope": "delivery_scope",
+            "related_requirement_ids": [
+              "RQ-006"
+            ]
+          },
+          {
+            "name": "集团既有数据交换平台",
+            "purpose": "实现平台与集团数据交换平台之间的数据交换对接",
+            "scope": "delivery_scope",
+            "related_requirement_ids": [
+              "RQ-006"
+            ]
+          },
+          {
+            "name": "城市大脑等市级平台",
+            "purpose": "本期不实施整体集成，仅预留标准接口供后续对接",
+            "scope": "pending_confirmation",
+            "related_requirement_ids": [
+              "RQ-006"
+            ]
+          }
+        ],
+        "security_approach": "本批次新增：SSO 对接遵循集团既有身份认证体系，认证凭据与令牌按安全要求传输与存储；数据交换对接的传输通道、鉴权方式与数据范围按集团数据交换平台规范执行。",
+        "deployment_approach": "本批次新增：SSO 与数据交换对接组件部署于本项目平台侧，通过标准协议与集团既有平台通信；具体网络连通方式随最终部署拓扑确认。",
+        "ai_approach": "不适用（N/A）：本批次未识别到 AI 能力需求。",
+        "key_assumptions": [
+          "集团既有 SSO 平台与数据交换平台具备可对接的开放接口能力",
+          "集团侧可提供对接所需的接口文档、测试环境与测试账号"
+        ],
+        "open_decisions": [
+          "SSO 对接采用的认证协议与接口版本待确认",
+          "数据交换平台的接口清单、数据范围、交换频率与格式标准待确认",
+          "与集团既有平台对接所需的网络连通方式与安全策略待确认",
+          "市级平台标准接口预留的具体规范与接口形态待确认"
+        ],
+        "components": [
+          {
+            "name": "统一身份认证对接组件",
+            "type": "integration",
+            "description": "对接集团既有统一身份认证平台（SSO），实现单点登录与身份权限同步",
+            "responsibility": "实现与集团既有 SSO 平台的认证对接，完成单点登录、用户身份与权限信息同步，处理认证失败与异常场景",
+            "technology": "标准身份认证对接协议（具体协议与版本待确认）",
+            "capabilities": [
+              "单点登录对接",
+              "用户身份同步",
+              "权限信息同步"
+            ],
+            "purpose": "复用集团既有身份认证体系，避免重复建设账号体系",
+            "related_requirement_ids": [
+              "RQ-006"
+            ]
+          },
+          {
+            "name": "数据交换对接组件",
+            "type": "integration",
+            "description": "对接集团既有数据交换平台，完成数据交换",
+            "responsibility": "按集团数据交换平台规范实现数据上报/获取的交换对接，处理交换任务调度、传输与异常重试",
+            "technology": "标准数据交换接口（接口清单与格式待确认）",
+            "capabilities": [
+              "数据交换对接",
+              "交换任务调度",
+              "异常重试与日志记录"
+            ],
+            "purpose": "打通与集团数据交换平台的数据通道",
+            "related_requirement_ids": [
+              "RQ-006"
+            ]
+          },
+          {
+            "name": "市级平台标准接口预留组件",
+            "type": "integration",
+            "description": "为'城市大脑'等市级平台预留标准接口，本期不实施整体集成",
+            "responsibility": "定义并发布标准接口规范与接口能力，供后续市级平台对接使用，本期不开展市级平台整体集成",
+            "technology": "标准 API 接口（具体规范待确认）",
+            "capabilities": [
+              "标准接口定义",
+              "接口能力预留"
+            ],
+            "purpose": "满足客户对市级平台仅预留标准接口的范围要求",
+            "related_requirement_ids": [
+              "RQ-006"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "b80315b9-2f70-4980-9886-02821549279d",
+      "task": "solution-batch:b-data-0",
+      "plan": {
+        "business_goal": "本批次聚焦平台运行底座：在信创合规前提下交付可部署、可验证的核心软硬件环境，并将部署形态与历史数据迁移窗口作为待确认事项管理，确保 90 日历日工期内的落地可行性。",
+        "design_principles": [
+          "信创优先：核心软硬件选型以国产操作系统、国产数据库、国产中间件为基线",
+          "部署形态解耦：应用与中间件不绑定具体物理形态，支持物理机/虚拟机/容器云适配",
+          "可证明性：国产化环境部署运行须产出可交付的证明材料",
+          "迁移风险前置：2 亿条历史数据迁移窗口与停机安排先协商后执行"
+        ],
+        "solution_overview": "本批次新增两部分承接：一是信创适配层，覆盖国产操作系统、国产数据库、国产中间件的兼容适配与国产化环境部署运行证明产出；二是部署与迁移准备，按不新增机房、不新增外购硬件的报价口径设计资源需求，部署拓扑与资源物理位置保持待确认，历史数据迁移窗口与停机安排纳入与采购人协商的交付计划。",
+        "key_integrations": [],
+        "security_approach": "本批次不新增安全设计；信创环境下的等保三级要求由全局安全方案承接，国产化组件选型须满足等保三级对操作系统、数据库、中间件的合规基线。",
+        "deployment_approach": "部署形态（自有机房/政务云、物理机/虚拟机/容器云）与资源规格待采购人最终确认，本批次按不新增机房建设、不新增外购硬件的口径给出资源需求清单；核心软硬件采用国产操作系统、国产数据库、国产中间件，并输出国产化环境部署运行证明；历史数据约 2 亿条迁移窗口与停机安排与采购人协商后写入实施计划。",
+        "ai_approach": "不适用（N/A）：本批次未识别到 AI 能力需求。",
+        "key_assumptions": [
+          "采购人最终确认的部署形态可在国产化软硬件栈上落地",
+          "国产操作系统、数据库、中间件具备可获取的兼容性认证与部署运行证明出具渠道",
+          "2 亿条历史数据迁移可在与采购人协商确定的停机窗口内完成"
+        ],
+        "open_decisions": [
+          "最终部署拓扑（自有机房/政务云、物理机/虚拟机/容器云）待采购人确认",
+          "资源实际物理位置与资源规格待采购人确认",
+          "历史数据（约 2 亿条）迁移窗口与停机安排待与采购人协商",
+          "国产操作系统、数据库、中间件的具体产品与版本待选型确认"
+        ],
+        "components": [
+          {
+            "name": "信创适配与国产化验证组件",
+            "type": "infrastructure",
+            "description": "负责国产操作系统、国产数据库、国产中间件的兼容适配与国产化环境部署运行证明产出",
+            "responsibility": "制定信创选型基线；完成应用与国产 OS/数据库/中间件的兼容适配与调优；在国产化环境完成部署运行并出具部署运行证明",
+            "technology": "国产操作系统 + 国产数据库 + 国产中间件（具体产品与版本待选型确认）",
+            "capabilities": [
+              "国产操作系统兼容适配",
+              "国产数据库适配与迁移",
+              "国产中间件适配",
+              "国产化环境部署运行证明"
+            ],
+            "purpose": "满足信创强制要求并支撑等保三级测评",
+            "related_requirement_ids": [
+              "RQ-005"
+            ]
+          },
+          {
+            "name": "部署形态与资源规划组件",
+            "type": "infrastructure",
+            "description": "承接部署形态待确认状态下的资源规划与报价口径约束",
+            "responsibility": "按不新增机房建设、不新增外购硬件口径编制资源需求清单；预留物理机/虚拟机/容器云多种形态的适配方案；跟踪采购人对部署拓扑与资源规格的最终确认",
+            "technology": "待部署拓扑确认后确定",
+            "capabilities": [
+              "资源需求测算",
+              "多形态部署适配方案",
+              "部署拓扑确认跟踪"
+            ],
+            "purpose": "在部署形态未定前提下保证方案可落地且报价口径一致",
+            "related_requirement_ids": [
+              "RQ-008"
+            ]
+          },
+          {
+            "name": "历史数据迁移实施组件",
+            "type": "data",
+            "description": "负责约 2 亿条历史数据的迁移方案与窗口协商",
+            "responsibility": "编制历史数据迁移方案；与采购人协商迁移窗口与停机安排；执行迁移与校验",
+            "technology": "待国产数据库选型确认后确定",
+            "capabilities": [
+              "历史数据迁移",
+              "迁移窗口与停机协商",
+              "迁移数据校验"
+            ],
+            "purpose": "保障历史数据平滑迁入新平台且业务停机可控",
+            "related_requirement_ids": [
+              "RQ-008"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "e1e749a5-65f9-46a5-bdf4-b54e91c6f8f5",
+      "task": "solution-batch:b-general-0",
+      "plan": {
+        "business_goal": "本批次承接投标资格与商务评分相关的组织与资质要求，确保投标主体满足 CMMI 三级及以上资格性门槛，并争取 ISO 9001 商务加分，避免因资质问题废标。",
+        "design_principles": [
+          "资格性要求与评分加分项分离管理，资格项零容忍、加分项尽力争取",
+          "资质证明材料与投标文件同步归档，可追溯可复核"
+        ],
+        "solution_overview": "本批次仅涉及投标主体资质与商务评分事项，不产生技术架构变更。由组织交付类组件统一承载：CMMI 三级及以上认证作为资格性门槛由组织级资质台账保障，ISO 9001 认证作为商务加分项纳入投标材料清单。",
+        "key_integrations": [],
+        "security_approach": "本批次无新增安全与合规技术要求。",
+        "deployment_approach": "本批次无新增部署要求。",
+        "ai_approach": "不适用（N/A）：未识别到 AI 能力需求，本方案不包含 LLM / RAG / Agent 等项目级 AI 能力设计。",
+        "key_assumptions": [
+          "投标人已持有或可在投标截止前取得 CMMI 三级及以上认证证书",
+          "投标人已持有有效的 ISO 9001 质量管理体系认证证书"
+        ],
+        "open_decisions": [
+          "CMMI 与 ISO 9001 证书的有效期、认证范围是否覆盖本项目业务领域需在投标前核验",
+          "ISO 9001 加分所需的证明材料形式（证书复印件/公证件）以招标文件规定为准"
+        ],
+        "components": [
+          {
+            "name": "投标资质与认证管理",
+            "type": "org_delivery",
+            "description": "统一管理投标主体资格性资质与商务评分加分资质的取证、有效期跟踪与投标材料归档。",
+            "responsibility": "维护 CMMI 三级及以上认证证书并确保满足资格性要求（不满足即废标）；维护 ISO 9001 质量管理体系认证证书用于商务评分加分（2 分）；在投标文件中提供对应证书与证明材料并保证真实有效。",
+            "technology": "组织级资质台账与投标材料清单管理（非技术组件）",
+            "capabilities": [
+              "资格性资质合规核验",
+              "商务加分资质材料准备",
+              "证书有效期跟踪与到期预警"
+            ],
+            "purpose": "保障投标资格合规并争取商务评分加分，规避废标风险。",
+            "related_requirement_ids": [
+              "RQ-007"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "275b3e5f-bde2-4159-866e-d2368008d382",
+      "task": "solution-batch:b-critical-0",
+      "plan": {
+        "business_goal": "本批次聚焦项目组织交付保障与安全合规两大支撑面：以不少于 17 人的专职团队（含 6 人以上驻场）与合规项目经理配置兑现交付承诺，以等保三级设计与 180 天不可篡改审计日志满足安全合规底线，为平台建设与 90 日历日工期提供组织与合规保障。",
+        "design_principles": [
+          "组织交付承诺可核验：岗位、人数、驻场与资质以可提交证明材料的方式落地",
+          "安全合规内建：等保三级要求在设计阶段即纳入，而非事后整改",
+          "审计留痕不可篡改：日志独立存储、防篡改、留存不少于 180 天",
+          "故障响应分级可执行：三级 SLA 对应到值班、到场与恢复动作"
+        ],
+        "solution_overview": "本批次新增两类承接：一是组织交付体系，由专职项目团队（≥17 人，含项目经理、技术经理、系统架构师、需求分析师、开发工程师、测试工程师、数据治理工程师、实施运维工程师、信息安全工程师等岗位，驻场不少于 6 人）与具备 PMP 或信息系统项目管理师（高级）资质、近五年 2 个以上同类项目经验且未经采购人书面同意不得更换的项目经理构成；二是安全合规体系，按等保三级设计、建设与测评，审计日志集中采集、独立存储、防篡改并留存不少于 180 天；三级 SLA 通过运维保障与值班响应机制落地。",
+        "key_integrations": [],
+        "security_approach": "本批次新增：平台按网络安全等级保护三级要求进行安全设计、建设与测评，覆盖身份鉴别、访问控制、安全审计、入侵防范等控制项；审计日志统一采集并写入独立防篡改存储，留存不少于 180 天，支持审计追溯；配置专职信息安全工程师岗位承担安全设计与测评配合工作。",
+        "deployment_approach": "本批次不新增部署形态结论；部署拓扑与资源物理位置仍为待确认事项，信创国产化环境部署运行证明要求由实施运维与安全合规工作共同支撑。",
+        "ai_approach": "不适用（N/A）：本批次需求未涉及 AI 能力，不包含 LLM / RAG / Agent 等设计。",
+        "key_assumptions": [
+          "投标人可组建满足岗位与人数要求的专职团队，并能提供项目经理资质与同类项目业绩证明",
+          "等保三级测评由具备资质的测评机构实施，测评整改窗口可纳入 90 日历日工期安排",
+          "审计日志独立存储介质与留存策略可在最终部署形态确认后落地"
+        ],
+        "open_decisions": [
+          "最终部署拓扑（自有机房/政务云、物理机/虚拟机/容器云）与资源规格待采购人确认，影响日志存储与安全设备选型",
+          "驻场人员具体岗位构成与驻场地点待与采购人确认",
+          "等保三级测评机构选择与测评时间窗口待确认"
+        ],
+        "components": [
+          {
+            "name": "项目组织与交付保障团队",
+            "type": "org_delivery",
+            "description": "承担本项目交付的专职项目团队及其组织保障机制",
+            "responsibility": "配置不少于 17 人的专职团队，覆盖项目经理、技术经理、系统架构师、需求分析师、开发工程师、测试工程师、数据治理工程师、实施运维工程师、信息安全工程师等岗位；安排不少于 6 人驻场实施；提供岗位清单与人员证明材料",
+            "technology": "组织与交付管理（人员配置、驻场安排、交付计划管理）",
+            "capabilities": [
+              "专职团队配置与岗位覆盖",
+              "驻场实施人员安排（≥6 人）",
+              "交付计划与进度管理",
+              "人员资质与业绩证明材料提交"
+            ],
+            "purpose": "以可核验的组织与人员配置保障 90 日历日交付承诺",
+            "related_requirement_ids": [
+              "RQ-001"
+            ]
+          },
+          {
+            "name": "项目经理与资质管理",
+            "type": "org_delivery",
+            "description": "项目经理任职资质与变更管控机制",
+            "responsibility": "确保项目经理持有 PMP 认证或信息系统项目管理师（高级）证书，且近五年作为项目经理完成不少于 2 个同类项目；建立项目经理变更审批机制，未经采购人书面同意不得更换",
+            "technology": "项目管理与资质档案管理",
+            "capabilities": [
+              "项目经理资质与业绩证明",
+              "项目经理变更审批管控",
+              "项目管理过程跟踪"
+            ],
+            "purpose": "满足项目经理资格性与稳定性要求，避免因人员变更影响交付",
+            "related_requirement_ids": [
+              "RQ-002"
+            ]
+          },
+          {
+            "name": "三级 SLA 运维响应保障",
+            "type": "org_delivery",
+            "description": "服务期三级故障分级响应与恢复保障机制",
+            "responsibility": "建立一级/二级/三级故障分级标准与响应流程：一级 15 分钟响应、2 小时到场、4 小时恢复；二级 30 分钟响应、4 小时到场、8 小时恢复；三级 2 小时响应、8 小时到场、24 小时解决或给出处理方案；配套值班、到场与升级机制",
+            "technology": "运维服务管理体系（值班排班、工单与升级流程）",
+            "capabilities": [
+              "故障分级判定",
+              "分级响应与到场时限保障",
+              "恢复时限跟踪与升级",
+              "服务记录与 SLA 统计"
+            ],
+            "purpose": "以可执行的值班与响应机制兑现三级 SLA 服务承诺",
+            "related_requirement_ids": [
+              "RQ-003"
+            ]
+          },
+          {
+            "name": "等保三级安全合规体系",
+            "type": "security",
+            "description": "按网络安全等级保护三级要求开展安全设计、建设与测评",
+            "responsibility": "将等保三级控制要求纳入平台安全设计，落实身份鉴别、访问控制、安全审计、入侵防范等措施；组织等保三级测评并完成整改",
+            "technology": "等级保护三级安全控制措施与测评流程",
+            "capabilities": [
+              "等保三级安全设计",
+              "安全控制项落地",
+              "等保测评组织与整改"
+            ],
+            "purpose": "满足客户安全合规强制要求，保障平台通过等保三级测评",
+            "related_requirement_ids": [
+              "RQ-004"
+            ]
+          },
+          {
+            "name": "审计日志防篡改存储",
+            "type": "security",
+            "description": "审计日志集中采集、独立存储与防篡改留存",
+            "responsibility": "统一采集平台审计日志，写入独立防篡改存储，留存不少于 180 天，支持审计查询与追溯",
+            "technology": "集中日志采集与防篡改存储（具体选型随部署形态确认）",
+            "capabilities": [
+              "审计日志集中采集",
+              "防篡改存储",
+              "不少于 180 天留存",
+              "审计追溯查询"
+            ],
+            "purpose": "满足审计日志留存与不可篡改的合规要求",
+            "related_requirement_ids": [
+              "RQ-004"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "7bd6c4e4-a193-4772-9555-a7f326fd388b",
+      "task": "solution-synthesis",
+      "plan": {
+        "business_goal": "为云岭数据集团建设数据资源管理与智能分析平台，在 90 个日历日实质性工期内，以不少于 17 人的专职团队与合规项目经理保障交付，按网络安全等级保护三级完成设计、建设与测评，满足信创国产化兼容与部署运行证明要求，完成与集团既有统一身份认证平台（SSO）和既有数据交换平台的对接，并对市级平台仅预留标准接口，同时以三级 SLA 运维响应机制保障上线后的持续服务。",
+        "design_principles": [
+          "合规先行：等保三级设计、建设与测评贯穿全生命周期，审计日志不少于 180 天且不可篡改",
+          "信创优先：核心软硬件兼容国产操作系统、国产数据库、国产中间件，并产出国产化环境部署运行证明",
+          "集成边界严格对齐客户界定：本期仅对接集团既有 SSO 与既有数据交换平台，市级平台仅预留标准接口",
+          "组织交付可验证：专职团队不少于 17 人、项目经理持 PMP 或信息系统项目管理师（高级）且近五年不少于 2 个同类项目、未经采购人书面同意不得更换",
+          "服务可度量：三级故障响应/到场/恢复时限以工单与 SLA 计时机制落地并可追溯",
+          "待确认事项显式管理：部署拓扑、资源物理位置、历史数据迁移窗口不臆断，纳入与采购人协商的交付计划"
+        ],
+        "solution_overview": "平台按信创合规底座、安全合规体系、集成对接、运维保障与组织交付五条主线构建。信创适配层覆盖国产操作系统、数据库与中间件兼容适配并产出国产化环境部署运行证明；安全合规体系按等保三级完成设计、建设与测评配合，审计日志集中采集、独立防篡改存储并留存不少于 180 天。集成侧完成与集团既有 SSO 的单点登录与账号权限同步、与既有数据交换平台的数据交换对接，并为'城市大脑'等市级平台预留标准接口，本期不实施整体集成。运维侧以监控告警、运维工单与 SLA 计时、值班分级响应机制兑现一级 15 分钟响应/2 小时到场/4 小时恢复、二级 30 分钟/4 小时/8 小时、三级 2 小时/8 小时/24 小时的三层级 SLA。组织侧以不少于 17 人专职团队与合规项目经理保障 90 个日历日交付，CMMI 三级及以上作为资格性门槛、ISO 9001 作为商务加分项纳入投标资质管理。",
+        "key_integrations": [
+          {
+            "name": "集团既有统一身份认证平台（SSO）",
+            "purpose": "完成认证对接，实现单点登录与账号权限同步",
+            "scope": "delivery_scope",
+            "related_requirement_ids": [
+              "RQ-006"
+            ]
+          },
+          {
+            "name": "集团既有数据交换平台",
+            "purpose": "完成数据交换对接，按集团数据交换平台规范执行传输通道、鉴权方式与数据范围",
+            "scope": "delivery_scope",
+            "related_requirement_ids": [
+              "RQ-006"
+            ]
+          },
+          {
+            "name": "城市大脑等市级平台",
+            "purpose": "本期不实施整体集成，仅预留标准接口供后续对接",
+            "scope": "pending_confirmation",
+            "related_requirement_ids": [
+              "RQ-006"
+            ]
+          }
+        ],
+        "security_approach": "平台按网络安全等级保护三级要求进行安全设计、建设与测评，覆盖身份鉴别、访问控制、安全审计、入侵防范等控制项，并配置专职信息安全工程师岗位承担安全设计与测评配合。审计日志统一采集并写入独立防篡改存储（只追加写入与完整性校验），留存不少于 180 天，覆盖关键操作、安全事件以及 SLA 工单与故障处理记录的状态变更，形成可追溯证据链。SSO 对接的认证凭据与令牌按安全要求传输与存储；数据交换对接的传输通道与鉴权方式按集团数据交换平台规范执行。信创环境下的国产操作系统、数据库、中间件选型须满足等保三级合规基线。",
+        "deployment_approach": "核心软硬件采用国产操作系统、国产数据库、国产中间件，满足信创要求并输出国产化环境部署运行证明。按不新增机房建设、不新增外购硬件的报价口径给出资源需求清单；最终部署形态（自有机房/政务云、物理机/虚拟机/容器云）、资源规格与资源实际物理位置均待采购人最终确认，本方案不预设物理部署位置。SSO 与数据交换对接组件部署于本项目平台侧，通过标准协议与集团既有平台通信，具体网络连通方式随最终部署拓扑确认。历史数据（约 2 亿条）迁移窗口与停机安排与采购人协商后写入实施计划。",
+        "ai_approach": "不适用（N/A）：未识别到 AI 能力需求，本方案不包含 LLM / RAG / Agent 等项目级 AI 能力设计。",
+        "key_assumptions": [
+          "集团既有统一身份认证平台（SSO）与既有数据交换平台具备可对接的接口能力，本期在其既有体系内完成对接",
+          "90 个日历日为实质性交付工期，团队规模与岗位配置按此工期编排",
+          "CMMI 三级及以上为资格性门槛、ISO 9001 为商务加分项，二者均按客户材料界定处理，不改变技术方案",
+          "部署按不新增机房建设、不新增外购硬件的口径规划资源需求",
+          "历史数据约 2 亿条的迁移窗口与停机安排可通过与采购人协商确定"
+        ],
+        "open_decisions": [
+          "最终部署拓扑（自有机房/政务云、物理机/虚拟机/容器云）与资源规格待采购人最终确认",
+          "资源实际物理位置待确认",
+          "历史数据（约 2 亿条）迁移窗口与停机安排待与采购人协商确认",
+          "SSO 对接的认证协议、接口版本与测试账号待与集团既有平台管理方确认",
+          "数据交换对接的接口清单、传输通道、鉴权方式与数据范围待与集团数据交换平台管理方确认",
+          "市级平台标准接口预留的具体接口规范与后续对接方式待明确"
+        ],
+        "components": []
+      }
+    }
+  ],
+  "frozen_checks": [
+    {
+      "label": "17人团队",
+      "pattern": "17\\s*人",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "PM资质(PMP或高级)",
+      "pattern": "PMP|项目管理师",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "PM同类项目2个",
+      "pattern": "2\\s*个同类|不少于\\s*2\\s*个",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "三层SLA-一级15min/2h/4h",
+      "pattern": "15\\s*分钟.{0,16}2\\s*小时.{0,16}4\\s*小时",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "三层SLA-二级30min/4h/8h",
+      "pattern": "30\\s*分钟.{0,16}4\\s*小时.{0,16}8\\s*小时",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "三层SLA-三级2h/8h/24h",
+      "pattern": "2\\s*小时.{0,16}8\\s*小时.{0,16}24\\s*小时",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "等保三级",
+      "pattern": "等保|等级保护",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "审计180天",
+      "pattern": "180\\s*天",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "信创/国产化",
+      "pattern": "信创|国产化",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "集成SSO在范围",
+      "pattern": "SSO|单点登录",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "城市大脑不在范围",
+      "pattern": "城市大脑",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "ISO9001为加分项",
+      "pattern": "ISO\\s*9001",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "CMMI为资格项",
+      "pattern": "CMMI",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "90日历日为实质",
+      "pattern": "90\\s*个?日历日",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "未确认部署(待确认)",
+      "pattern": "待.{0,8}(?:确认|明确)|pending",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    },
+    {
+      "label": "不预设物理位置",
+      "pattern": "不预设|物理位置",
+      "persisted_failed_run_match": true,
+      "authoring_only_match": true,
+      "acceptance": "NOT_EVALUABLE_NO_PERSISTED_BLUEPRINT"
+    }
+  ]
+}

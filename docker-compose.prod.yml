@@ -1,0 +1,71 @@
+# ============================================================
+# SolutionPilot PRODUCTION overlay (RC1 P0-03 / P0-04)
+#
+# Use with the base file and the production env file:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml \
+#       --env-file .env.production up -d --build
+#
+# What this overlay does:
+#   1. FAIL FAST at `docker compose up` time: every production-critical
+#      variable is required via compose `${VAR:?message}` interpolation.
+#      Missing/empty values abort startup with a clear message instead of a
+#      server that "looks up" but misbehaves (P0-04).
+#   2. Sets APP_ENV=production so the backend enables its own startup
+#      validation (SECRET_KEY / LLM_API_KEY) and production password-reset
+#      behavior (file sink disabled; SMTP required).
+#   3. Drops the DB host-port publish entirely (not even loopback) — all DB
+#      access goes through `docker compose exec db ...` (P0-10).
+#
+# It deliberately does NOT add complexity: no TLS in nginx here (see
+# docs/DEPLOYMENT.md §HTTPS 拓扑 — terminate TLS at a load balancer or with
+# certbot on the host), no extra services, no orchestration.
+# ============================================================
+# RC3-05: Docker log rotation for production. Cap json-file logs so a
+# noisy Beta server cannot fill the disk; log collection stays stdout/
+# stderr (Docker driver), only the driver options change. Applies to
+# every production service.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  db:
+    logging: *default-logging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER must be set in .env.production (see .env.production.example)}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env.production (see .env.production.example)}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB must be set in .env.production (see .env.production.example)}
+    # Remove the host publish added by the base file. Compose MERGES `ports`
+    # lists (append), so a plain `ports: []` would NOT remove the base mapping
+    # (RC1 acceptance caught the DB still published on 127.0.0.1:5432).
+    # `!override` replaces the lower-priority list entirely.
+    ports: !override []
+
+  backend:
+    logging: *default-logging
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in .env.production. Generate it with python -c "import secrets; print(secrets.token_hex(32))"}
+      LLM_API_KEY: ${LLM_API_KEY:?LLM_API_KEY must be set in .env.production — a public Beta requires a real LLM provider key}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:?INITIAL_ADMIN_EMAIL must be set in .env.production (bootstrap superuser)}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:?INITIAL_ADMIN_PASSWORD must be set in .env.production and meet the password policy}
+      SMTP_HOST: ${SMTP_HOST:?SMTP_HOST must be set in .env.production — public password reset requires SMTP (the dev file sink is disabled in production)}
+      SMTP_PORT: ${SMTP_PORT:?SMTP_PORT must be set in .env.production (usually 587)}
+      SMTP_USERNAME: ${SMTP_USERNAME:?SMTP_USERNAME must be set in .env.production}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:?SMTP_PASSWORD must be set in .env.production}
+      SMTP_FROM: ${SMTP_FROM:?SMTP_FROM must be set in .env.production}
+      # Observability (RC3-02/04): JSON logs + optional Sentry.
+      # SENTRY_DSN empty => disabled; APP_ENV=test never reports.
+      LOG_JSON: ${LOG_JSON:-true}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-}
+      SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-0}
+  frontend:
+    logging: *default-logging
+
+  nginx:
+    logging: *default-logging

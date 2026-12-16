@@ -1,0 +1,21 @@
+{
+  "name": "incomplete_requirement",
+  "description": "信息不全的需求（无规模/集成/安全细节，应产出澄清问题）",
+  "inputs": [
+    {
+      "title": "需求描述",
+      "content": "我们想做一个 AI 助手，帮员工查资料。其他细节还没定。",
+      "source": "customer"
+    }
+  ],
+  "gold_requirements": [
+    "AI 助手"
+  ],
+  "gold_clarifications": [
+    "目标用户规模",
+    "集成系统范围",
+    "部署环境要求",
+    "权限控制要求"
+  ],
+  "gold_risks": []
+}

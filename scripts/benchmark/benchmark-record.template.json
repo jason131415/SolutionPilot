@@ -1,0 +1,151 @@
+{
+  "case_id": "B1-001",
+  "case_type": "B1",
+  "case_type_name": "RFP / 售前项目 | B2 企业 AI 项目 | B3 需求变更项目（三选一）",
+  "status": "BLOCKED — waiting for real project material",
+  "input": {
+    "description": "一句话说明客户与项目背景",
+    "files": [
+      {
+        "name": "example-rfp.pdf",
+        "type": "pdf|docx|md|email|...",
+        "size_pages_or_words": "",
+        "desensitization": "脱敏方式说明（客户原文不要提交进 git）",
+        "stored_outside_repo": "真实材料存放路径（仓库外或 benchmark/records/，后者已被 gitignore）"
+      }
+    ]
+  },
+  "manual_baseline": {
+    "author": "",
+    "role": "",
+    "created_at": "",
+    "p0_requirements": [
+      { "id": "P0-1", "text": "", "source_location": "材料中的章节/页码/原文摘录" }
+    ],
+    "p1_requirements": [
+      { "id": "P1-1", "text": "", "source_location": "" }
+    ],
+    "key_numbers": [
+      { "id": "N-1", "value": "", "unit": "", "metric": "", "source_location": "" }
+    ],
+    "must_clarify_questions": [
+      { "id": "Q-1", "question": "", "why_critical": "" }
+    ],
+    "required_solution_capabilities": [
+      { "id": "C-1", "capability": "", "covers_requirements": ["P0-1"] }
+    ],
+    "constraints": ["工期", "预算", "合规", "技术栈等"]
+  },
+  "run": {
+    "run_timestamp_utc": "",
+    "solutionpilot_branch": "release/rc4-product-value-consistency",
+    "solutionpilot_commit": "",
+    "run_index": 1,
+    "run_total": 3,
+    "model_provider": "",
+    "model_name": "",
+    "model_version": "",
+    "temperature": "",
+    "other_model_params": {},
+    "snapshot_file": "由 scripts/benchmark/snapshot-project.py 生成的快照文件名"
+  },
+  "metrics": {
+    "requirement_recall": {
+      "p0": { "hit": 0, "total": 0, "recall": null },
+      "p1": { "hit": 0, "total": 0, "recall": null },
+      "p2": { "hit": 0, "total": 0, "recall": null },
+      "mapping_evidence_file": "需求对照表路径/链接"
+    },
+    "critical_omissions": {
+      "p0": [
+        { "requirement_id": "P0-x", "text": "", "source_location": "", "evidence": "" }
+      ],
+      "p1": [
+        { "requirement_id": "P1-x", "text": "", "source_location": "", "evidence": "" }
+      ]
+    },
+    "hallucinations": {
+      "critical": [
+        { "content": "", "artifact": "solution|ai_design|document:...", "location": "", "why_unsupported": "" }
+      ],
+      "major": [],
+      "minor": []
+    },
+    "numeric_fidelity": {
+      "correct": 0,
+      "total": 0,
+      "errors": [
+        { "number_id": "N-x", "expected": "", "actual": "", "artifact": "", "location": "" }
+      ]
+    },
+    "clarification_quality": {
+      "must_ask_hit": 0,
+      "must_ask_total": 0,
+      "recall": null,
+      "unanswered_treated_as_fact": [
+        { "question_id": "Q-x", "how_it_was_assumed": "", "artifact": "", "location": "" }
+      ],
+      "duplicate_or_pointless_questions": 0,
+      "evidence": ""
+    },
+    "solution_coverage": {
+      "overall": { "hit": 0, "total": 0, "coverage": null },
+      "p0_p1": { "hit": 0, "total": 0, "coverage": null },
+      "mapping_evidence_file": "能力点 ↔ Blueprint Component 对照表"
+    },
+    "traceability_coverage": {
+      "p0_p1_end_to_end": { "hit": 0, "total": 0, "coverage": null },
+      "chain": "Requirement → Component → AI Design/Review → PoC → Delivery → Document",
+      "evidence_file": ""
+    },
+    "feasibility": {
+      "infeasible_items": [
+        { "item": "", "severity": "critical|major|minor", "reason": "" }
+      ],
+      "reviewer_comment": ""
+    },
+    "cross_artifact_consistency": {
+      "contradictions": [
+        { "topic": "", "artifacts": ["", ""], "description": "" }
+      ],
+      "stale_shown_as_fresh": false,
+      "stale_evidence": "RC4-A 一致性状态截图/快照字段说明"
+    },
+    "human_edit_ratio": {
+      "method": "paragraphs|words",
+      "changed": 0,
+      "total": 0,
+      "ratio": null,
+      "reason_breakdown": { "omission": 0, "hallucination": 0, "numeric": 0, "wording": 0, "format": 0, "other": 0 },
+      "revised_document_ref": "修订模式文档路径（仓库外）"
+    },
+    "deliverable_grade": {
+      "grade": "A|B|C|D",
+      "comment": ""
+    }
+  },
+  "evidence": {
+    "requirement_mapping": "",
+    "number_mapping": "",
+    "artifact_snapshot": "",
+    "screenshots": ["stale 横幅", "recompute", "文档核验状态等"],
+    "revised_documents": [],
+    "notes": ""
+  },
+  "gate": {
+    "critical_hallucination_zero": null,
+    "p0_omission_zero": null,
+    "critical_numeric_error_zero": null,
+    "unanswered_questions_not_assumed": null,
+    "stale_not_shown_as_fresh": null,
+    "p0_p1_requirement_to_solution_mapping_pct": null,
+    "p0_p1_target_pct": 95,
+    "case_result": "PASS|FAIL"
+  },
+  "review": {
+    "evaluator": "",
+    "second_reviewer": "",
+    "reviewed_at": "",
+    "product_acceptance": "BLOCKED — waiting for real benchmark projects"
+  }
+}

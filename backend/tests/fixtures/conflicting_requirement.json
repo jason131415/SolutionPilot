@@ -1,0 +1,24 @@
+{
+  "name": "conflicting_requirement",
+  "description": "需求冲突（预算 vs 范围、周期 vs 定制），应产出风险",
+  "inputs": [
+    {
+      "title": "会议记录",
+      "content": "客户预算只有 10 万元，但要求完整定制化的智能平台，覆盖全部业务模块。同时要求 3 个月内上线，且完全私有化部署。",
+      "source": "meeting"
+    }
+  ],
+  "gold_requirements": [
+    "完整定制化智能平台",
+    "3 个月内上线",
+    "完全私有化部署"
+  ],
+  "gold_clarifications": [
+    "预算范围",
+    "功能优先级"
+  ],
+  "gold_risks": [
+    "预算不足",
+    "交付周期冲突"
+  ]
+}

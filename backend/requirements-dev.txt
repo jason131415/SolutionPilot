@@ -1,0 +1,10 @@
+pytest==8.*
+httpx==0.28.*
+# Sprint 31 (4a): lint gate. Config lives in backend/pyproject.toml — the
+# selection is pinned there so a ruff update cannot silently widen the gate.
+ruff==0.16.*
+# Sprint 31 (4c): dependency audit. Advisory only — see the CI step comment.
+pip-audit==2.10.*
+# Sprint 31 (4b): type check. Advisory — see the [tool.mypy] block in
+# pyproject.toml for the measured baseline.
+mypy==2.3.*

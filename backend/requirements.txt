@@ -1,0 +1,29 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+sqlalchemy>=2.0,<3.0
+pydantic>=2.13,<3.0
+pydantic-settings>=2.8,<3.0
+psycopg[binary]>=3.2,<4.0
+alembic>=1.13,<2.0
+# Sprint 32: was `>=5,<6`, which pinned us below every fix. pip-audit reported 41
+# distinct advisories against 5.9.0 — mostly crafted-PDF resource exhaustion —
+# all fixed in >=6.16.1, and the `<6` ceiling put every one of them out of reach.
+# Reading untrusted uploads is the only production use (writing goes through
+# reportlab), so the blast radius is app/services/inputs.py + the export tests.
+pypdf>=6.16.1,<7
+python-docx>=1.1,<2.0
+reportlab>=4.2,<5.0
+python-pptx>=1.0,<2.0
+python-multipart>=0.0.9,<1.0
+httpx>=0.27,<1.0
+pyjwt>=2.8,<3.0
+bcrypt>=4.1,<5.0
+email-validator>=2.0,<3.0
+# RC3-04: optional Sentry error aggregation. The SDK is imported lazily and
+# only when SENTRY_DSN is set and APP_ENV != test (app/core/monitoring.py);
+# without a DSN it is never initialized and makes no network requests.
+sentry-sdk>=2.20,<3.0
+
+openpyxl>=3.1.5,<4
+defusedxml>=0.7.1,<1
+Pillow>=10.0,<12

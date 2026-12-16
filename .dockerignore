@@ -1,0 +1,25 @@
+# SolutionPilot root build context — used only when building from the repo
+# root (docker-compose builds use ./backend and ./frontend contexts, which have
+# their own .dockerignore files). Keeps `docker build -f backend/Dockerfile .`
+# from shipping the whole repository.
+
+.git/
+.venv/
+venv/
+node_modules/
+.next/
+out/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tmp/
+.preview/
+.local/
+.workbuddy/
+docs/acceptance-*/
+*.log
+*.baiduyun.uploading.cfg
+.env
+.env.local

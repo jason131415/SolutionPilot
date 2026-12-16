@@ -1,0 +1,28 @@
+# SolutionPilot backend build context (docker-compose context = ./backend).
+# Keep the context small: the image only needs app/, alembic/, tests/fixtures/
+# and the requirement files (see backend/Dockerfile COPY lines).
+
+# Python runtime & caches — hundreds of MB in .venv, sent on every build
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local config / secrets — never ship into the image
+.env
+.env.local
+.env.example
+
+# Temp & agent artifacts (CLAUDE.md §2)
+.tmp/
+.preview/
+scripts/tmp/
+
+# Logs
+*.log
+
+# VCS
+.git/

@@ -1,0 +1,74 @@
+
+# Frontend test artifacts (Sprint 58)
+frontend/test-results/
+frontend/playwright-report/
+frontend/pw-out.log
+
+.env
+.env.*
+!.env.example
+!.env.production.example
+.env.bak*
+*.env.bak*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Database dumps (P0-09 backup artifacts contain user/project data — never commit)
+backups/
+
+# Agent workspace data / preview / tool state (not project source)
+.workbuddy/
+.preview/
+# gh CLI writes .local/state/gh/device-id into the CWD on Windows.
+.local/
+
+# One-off debug / patch scripts and temp artifacts (not project source).
+# CLAUDE.md §2: temp scripts go in backend/scripts/tmp/, nowhere else. Do not
+# add filename-specific rules here — if a rule is needed for a specific
+# filename, the file is in the wrong place (move it to scripts/tmp/).
+backend/scripts/tmp/
+.tmp/
+
+# Cloud-upload temp files
+*.baiduyun.uploading.cfg
+
+# Generated demo deliverables & repro artifacts (not project source)
+# Sprint 37A: packaging is in-memory streaming (no disk writes) and any
+# remaining generated artifacts go to .tmp/ (see above) — the pkgL/ pkg_check/
+# repro.* filename rules were dead (no producer left) and are removed.
+docs/acceptance-*/deliverables-package-demo/
+docs/acceptance-*/deliverables-package-demo.zip
+
+# Acceptance run state that may hold live tokens/credentials — never commit
+docs/acceptance-*/state.json
+docs/acceptance-*/*_state.json
+docs/acceptance-*/**/state.json
+
+
+# RC4-B Product Benchmark: real customer material/records must never be committed
+/benchmark/records/

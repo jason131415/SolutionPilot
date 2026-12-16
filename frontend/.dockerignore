@@ -1,0 +1,22 @@
+# SolutionPilot frontend build context (docker-compose context = ./frontend).
+# The multi-stage Dockerfile only needs the source tree, package files and
+# lockfile; everything else is regenerated inside the build.
+
+# Dependencies & build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local config / secrets
+.env
+.env.local
+.env*.local
+
+# Logs
+npm-debug.log*
+*.log
+
+# VCS & misc
+.git/

@@ -1,0 +1,41 @@
+# ============================================================
+# SolutionPilot — daily production DB backup (RC3-06)
+#
+# systemd template: install on the production server:
+#
+#   sudo cp deploy/systemd/solutionpilot-backup.service \
+#            deploy/systemd/solutionpilot-backup.timer \
+#            /etc/systemd/system/
+#   # edit WorkingDirectory + EnvironmentFile paths to match the server
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now solutionpilot-backup.timer
+#
+# The chain is fail-closed: prune NEVER runs unless a fresh backup was
+# created AND verified (backup-db.sh && backup-verify.sh && backup-prune.sh).
+# No password ever appears here — the scripts read POSTGRES_* from the env
+# file listed below (EnvironmentFile), which is parsed by the scripts
+# themselves without echoing secrets.
+# ============================================================
+[Unit]
+Description=SolutionPilot PostgreSQL backup (daily)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+# Repo root on the server — adjust to the real checkout path.
+WorkingDirectory=/opt/solutionpilot
+# The scripts source values from this file (never print them).
+EnvironmentFile=/opt/solutionpilot/.env.production
+Environment=ENV_FILE=/opt/solutionpilot/.env.production
+Environment=BACKUP_DIR=/var/backups/solutionpilot
+Environment=BACKUP_RETENTION_DAYS=14
+# NOTE: POSTGRES_USER / POSTGRES_DB are provided by EnvironmentFile
+# (.env.production). If your env file names them differently, export them
+# explicitly here instead.
+ExecStart=/bin/sh -c '/opt/solutionpilot/scripts/backup-db.sh && /opt/solutionpilot/scripts/backup-verify.sh && /opt/solutionpilot/scripts/backup-prune.sh'
+# Fail closed: any failure marks the unit failed (journald + systemctl status).
+SuccessExitStatus=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+# Frozen evidence fixture: retain original bytes across Windows/Linux checkouts.
+backend/tests/s2_consolidated/fixtures/frozen-s2.json -text
+
+# Candidate audit artifacts are raw CLI/XML evidence, including pytest's blank
+# assertion lines. Preserve their bytes; whitespace lint still applies to code.
+docs/s2-v6-four-blockers-20261027/candidate-* -text whitespace=-trailing-space
+
+*.sh text eol=lf
+
+# Published prompt identities bind raw bytes; preserve retained Windows bytes
+# when Git exports them to Linux CI and immutable image contexts.
+backend/app/prompts/solution/v7.md -text
+backend/app/prompts/solution/v8.md -text
+backend/app/prompts/solution/v9.md -text
+backend/app/prompts/solution/v10.md -text
